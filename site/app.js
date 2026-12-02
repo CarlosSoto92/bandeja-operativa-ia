@@ -65,7 +65,7 @@ let state = { schema: null, data: null, giro: 'todos', id: null, mutacion: '' };
 
 async function init() {
   const [schema, data] = await Promise.all(['eval/schema.json', 'data/cases.json'].map(p => fetch(p).then(r => r.json())));
-  state = { ...state, schema, data, id: new URLSearchParams(location.search).get('caso') ?? data.casos[0].id };
+  state = { ...state, schema, data, id: decodeURIComponent(location.hash.slice(1)) || data.casos[0].id };
   if (!data.casos.some(c => c.id === state.id)) state.id = data.casos[0].id;
   renderStats();
   renderTabs();
@@ -115,7 +115,7 @@ function renderList() {
       'aria-current': caso.id === state.id ? 'true' : 'false',
       onclick: () => {
         state.id = caso.id; state.mutacion = '';
-        history.replaceState(null, '', `?caso=${caso.id}`);
+        try { history.replaceState(null, '', `#${caso.id}`); } catch { /* marco aislado: sin enlace por caso */ }
         renderList(); renderDetail();
         if (matchMedia('(max-width: 860px)').matches) $('#detail').scrollIntoView({ behavior: 'smooth' });
       }
