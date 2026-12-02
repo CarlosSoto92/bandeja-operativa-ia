@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bandeja operativa con IA · Carlos Soto Santis</title>
+  <meta name="description" content="Nueve solicitudes ficticias de tres giros, clasificadas con criterio de operación y revisadas por un validador que corre en el navegador.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Portafolio de <strong>Carlos Soto Santis</strong> · coordinador de operaciones y proyectos</p>
+      <h1>Bandeja operativa con IA</h1>
+      <p class="lede">Llegan solicitudes, incidentes y pendientes por correo o formulario. La IA ordena y propone:
+        qué es, qué tan urgente, quién lo atiende, para cuándo y qué responder. <strong>Una persona aprueba o
+        corrige antes de que salga nada.</strong></p>
+      <div class="status">
+        <span class="pill pill-stage">Ciclo 1 de 5 · especificación y casos</span>
+        <span class="pill">Datos 100 % ficticios</span>
+        <a class="pill pill-link" href="https://github.com/CarlosSoto92/bandeja-operativa-ia">Código en GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="que-ves">
+      <h2 id="que-ves">Qué ves aquí</h2>
+      <p>Nueve solicitudes de tres empresas ficticias, inspiradas en giros donde el autor ha operado.
+        Cada una trae la clasificación que haría una persona con experiencia. Esa clasificación es la
+        <strong>vara de medir</strong>: en el ciclo 2 un modelo de IA, dentro de un flujo en n8n, propondrá
+        la suya y se comparará contra esta. Un validador revisa las reglas aquí mismo, en tu navegador.</p>
+      <ol class="flow" aria-label="Recorrido de una solicitud">
+        <li><span>1</span>Entrada</li>
+        <li><span>2</span>Viabilidad</li>
+        <li><span>3</span>Asignación</li>
+        <li><span>4</span>Compromiso<small>aprobación humana</small></li>
+        <li class="later"><span>5</span>Seguimiento<small>ciclo 2</small></li>
+        <li class="later"><span>6</span>Tablero semanal<small>ciclos 3 y 4</small></li>
+      </ol>
+      <dl class="stats" id="stats"></dl>
+    </section>
+
+    <section class="inbox" aria-labelledby="bandeja">
+      <div class="inbox-head">
+        <h2 id="bandeja">La bandeja</h2>
+        <div class="tabs" role="tablist" id="tabs" aria-label="Filtrar por giro"></div>
+      </div>
+      <div class="inbox-body">
+        <ul class="list" id="list" aria-label="Solicitudes"></ul>
+        <article class="detail" id="detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="rules" aria-labelledby="reglas">
+      <h2 id="reglas">Las reglas que no se negocian</h2>
+      <div class="rule-grid">
+        <div><b>R1 · Aprobación humana.</b> Ninguna respuesta sale sin que una persona la apruebe.</div>
+        <div><b>R2 · Trazabilidad.</b> Cada clasificación guarda su explicación y quién o qué modelo la hizo.</div>
+        <div><b>R6 · Lo que no se mide queda vacío.</b> Sin horas estimadas no hay fecha ni se afirma capacidad.</div>
+        <div><b>R7 · La fecha sale de una regla.</b> Crítica el mismo día; alta 1, media 3 y baja 5 días hábiles.</div>
+        <div><b>R8 · Preguntar antes que inventar.</b> Si falta información, la respuesta la pide y no promete.</div>
+        <div><b>Privacidad.</b> Los textos no llevan correos, teléfonos, montos ni enlaces.</div>
+      </div>
+      <p class="note"><b>Qué revisa la máquina y qué revisa la persona.</b> El validador comprueba formato,
+        vocabulario, roles, fechas y las reglas de arriba. La persona revisa lo que una regla no puede:
+        que la clasificación tenga sentido, que las banderas normativas sean las correctas y que el borrador
+        no prometa lo que depende de una pregunta abierta.</p>
+    </section>
+
+    <section class="next" aria-labelledby="sigue">
+      <h2 id="sigue">Qué sigue</h2>
+      <ol>
+        <li><b>Ciclo 2 · flujo en n8n.</b> Entrada → clasificación con IA → asignación → aprobación → recordatorio.</li>
+        <li><b>Ciclo 3 · corridas grabadas.</b> Ejecuciones reales, comparadas caso por caso contra esta bandeja, con sus límites declarados.</li>
+        <li><b>Ciclo 4 · recorrido de dos minutos.</b> Esta página mostrará las corridas junto a lo esperado.</li>
+        <li><b>Ciclo 5 · uso real.</b> El autor la usa en su propia operación, con datos privados que no viven aquí.</li>
+      </ol>
+      <p class="note">Para adaptarla a otra operación basta con declarar la empresa y sus roles, y escribir a mano
+        unas cuantas solicitudes con su clasificación esperada en <code>data/cases.json</code>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Empresas, personas, fechas y cantidades son ficticias. ·
+      <a href="https://github.com/CarlosSoto92/bandeja-operativa-ia/blob/main/docs/spec.md">Especificación</a> ·
+      <a href="https://github.com/CarlosSoto92/bandeja-operativa-ia/blob/main/docs/criterios.md">Criterios</a> ·
+      <a href="https://github.com/CarlosSoto92/crm-ventas-consultivas-ia">Proyecto relacionado: CRM de ventas consultivas con IA</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

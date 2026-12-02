@@ -2,7 +2,8 @@
 
 > **Estado: ciclo 1 de 5 (especificación y casos ficticios).** Ya están los casos, los criterios y
 > un validador con pruebas. El flujo en n8n llega en el ciclo 2; todavía no hay corridas grabadas.
-> Cuando haya algo que probar, aparecerá aquí el recorrido de dos minutos.
+> **Ver la bandeja:** [carlossoto92.github.io/bandeja-operativa-ia](https://carlossoto92.github.io/bandeja-operativa-ia/)
+> (página estática; el validador corre en el navegador).
 
 Portafolio de **Carlos Soto Santis**, coordinador de operaciones y proyectos.
 
@@ -40,9 +41,13 @@ La IA ordenará y propondrá. La persona decide, responde y se hace cargo.
   humana» y «sin estimación no se inventa fecha». La aprobación efectiva antes de enviar llega con el
   flujo del ciclo 2.
 
+- [La página pública](https://carlossoto92.github.io/bandeja-operativa-ia/): la bandeja con los nueve
+  casos, paso por paso, y un validador que se puede poner a prueba provocando errores.
+
 ```bash
-npm test          # pruebas (Node 22, sin dependencias)
-npm run validate  # valida los nueve casos
+npm test            # pruebas (Node 22, sin dependencias)
+npm run validate    # valida los nueve casos
+npm run site        # arma la página en _site/ y la sirve en local
 ```
 
 ## Cómo se va a poder revisar al terminar
