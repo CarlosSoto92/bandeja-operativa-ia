@@ -1,14 +1,15 @@
 # Bandeja operativa con IA
 
-> **Estado: en construcción.** Todavía no hay flujo publicado ni corridas grabadas. Este README
-> describe lo que se va a construir; cuando haya algo que probar, aparecerá aquí el recorrido de
-> dos minutos.
+> **Estado: ciclo 1 de 5 (especificación y casos ficticios).** Ya están los casos, los criterios y
+> un validador con pruebas. El flujo en n8n llega en el ciclo 2; todavía no hay corridas grabadas.
+> Cuando haya algo que probar, aparecerá aquí el recorrido de dos minutos.
 
 Portafolio de **Carlos Soto Santis**, coordinador de operaciones y proyectos.
 
 ## El problema
 
-En cualquier operación (un distribuidor técnico, una clínica, un despacho) llegan solicitudes,
+En cualquier operación (un distribuidor de equipo de laboratorio, una empresa de servicios de
+personal, una agencia de eventos) llegan solicitudes,
 incidentes y pendientes por correo o formulario. Si nadie decide quién responde ni para cuándo,
 se pierden, se duplican o se atienden tarde, y lo que se prometió en la propuesta comercial no se
 cumple.
@@ -28,9 +29,23 @@ Un flujo sencillo en [n8n](https://n8n.io/) que sigue el ciclo de una operación
 
 La IA ordena y propone. La persona decide, responde y se hace cargo.
 
-## Cómo se va a poder revisar
+## Qué ya se puede revisar (ciclo 1)
 
-- Tres casos ficticios de giros distintos.
+- [Nueve solicitudes ficticias](data/cases.json) de tres giros, con la clasificación que esperaría
+  una persona con experiencia: tipo, urgencia, verificación normativa, responsable, fecha
+  compromiso y borrador de respuesta.
+- [Los criterios](docs/criterios.md) con los que se clasificaron.
+- [El esquema de salida](eval/schema.json) que deberá cumplir el paso de IA y
+  [un validador](eval/validate.mjs) que revisa reglas como «ninguna respuesta sale sin aprobación»
+  y «sin estimación no se inventa fecha».
+
+```bash
+npm test          # pruebas (Node 22, sin dependencias)
+npm run validate  # valida los nueve casos
+```
+
+## Cómo se va a poder revisar al terminar
+
 - El flujo de n8n exportado, sin credenciales.
 - Corridas grabadas de ejecuciones reales en un servidor Linux pequeño con n8n en contenedores.
 - Evaluación con sus límites y una sección de cómo adaptarlo a otra operación.
@@ -39,11 +54,12 @@ La IA ordena y propone. La persona decide, responde y se hace cargo.
 
 - Todos los datos públicos son ficticios.
 - No se publican credenciales, direcciones de servidores ni datos de clientes reales.
-- El autor usa la misma herramienta en su propia operación con datos privados que no viven aquí.
+- El autor la usará en su propia operación (ciclo 5) con datos privados que no viven aquí.
 
 ## Documentos
 
 - [Especificación](docs/spec.md)
+- [Criterios de clasificación](docs/criterios.md)
 - [Plan de trabajo del equipo](docs/plan-equipo.md)
 
 Proyecto relacionado: [CRM de ventas consultivas con IA](https://github.com/CarlosSoto92/crm-ventas-consultivas-ia).

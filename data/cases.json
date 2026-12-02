@@ -1,0 +1,277 @@
+{
+  "version": "0.2",
+  "nota": "Datos completamente ficticios. Los giros se inspiran en la experiencia del autor; ninguna empresa, persona, fecha o cantidad corresponde a un caso real.",
+  "empresas": [
+    {
+      "id": "vertice",
+      "giro": "instrumentacion",
+      "nombre": "Vértice Instrumentos",
+      "descripcion": "Distribuidor de equipo de laboratorio importado para universidades y centros de investigación. Cotiza, importa, instala, capacita y da servicio posventa.",
+      "roles": ["Coordinación de proyectos", "Servicio técnico", "Compras internacionales", "Atención comercial", "Administración"]
+    },
+    {
+      "id": "nodo",
+      "giro": "personal_repse",
+      "nombre": "Nodo Servicios de Personal",
+      "descripcion": "Coloca y administra analistas de seguridad e higiene en plantas de clientes industriales, con su registro de servicios especializados vigente.",
+      "roles": ["Gerencia comercial", "Coordinación de operaciones", "Administración", "Atención comercial"]
+    },
+    {
+      "id": "marea",
+      "giro": "eventos",
+      "nombre": "Marea Eventos Corporativos",
+      "descripcion": "Organiza eventos para empresas: propuesta, proveedores externos, logística y coordinación del personal en sitio.",
+      "roles": ["Dirección comercial", "Coordinación en sitio", "Compras y proveedores", "Atención comercial"]
+    }
+  ],
+  "casos": [
+    {
+      "id": "INS-01",
+      "empresa": "vertice",
+      "canal": "formulario",
+      "recibido": "2026-12-01T09:40:00-06:00",
+      "remitente": "Dra. Mariana Celis, laboratorio de química de una universidad pública (ficticia)",
+      "asunto": "Cotización de espectrofotómetro para licitación",
+      "cuerpo": "Necesitamos una cotización de un espectrofotómetro UV-Vis con instalación y capacitación para dos técnicos. Vamos a participar en una licitación y la junta de aclaraciones es el próximo lunes. ¿Pueden incluir tiempos de entrega del equipo importado?",
+      "esperado": {
+        "tipo": "solicitud_cotizacion",
+        "urgencia": "alta",
+        "verificacion_normativa": ["comercio_exterior"],
+        "alcance": {
+          "resumen": "Cotizar espectrofotómetro UV-Vis con instalación, capacitación y tiempo de entrega de importación.",
+          "recursos": ["Coordinación de proyectos", "Compras internacionales", "Servicio técnico para instalación y capacitación"],
+          "capacidad": "suficiente",
+          "horas_estimadas": 6
+        },
+        "responsable_sugerido": "Coordinación de proyectos",
+        "fecha_compromiso": "2026-12-02",
+        "borrador_respuesta": "Gracias por su solicitud. Preparamos la cotización del espectrofotómetro UV-Vis con instalación y capacitación para dos técnicos, incluido el tiempo estimado de importación. Se la enviaremos el 2 de diciembre, antes de su junta de aclaraciones.",
+        "preguntas_pendientes": [],
+        "explicacion": "Plazo externo (junta de aclaraciones) en menos de una semana: urgencia alta. El equipo es importado, así que la aduana afecta la entrega.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "INS-02",
+      "empresa": "vertice",
+      "canal": "correo",
+      "recibido": "2026-12-02T16:15:00-06:00",
+      "remitente": "Ing. Tomás Rivas, centro de investigación en materiales (ficticio)",
+      "asunto": "Bomba de vacío con error, experimentos detenidos",
+      "cuerpo": "La bomba de vacío que instalaron en octubre marca error de sobrecalentamiento desde ayer y tuvimos que detener los experimentos. ¿Pueden enviar a alguien a revisarla?",
+      "esperado": {
+        "tipo": "incidente",
+        "urgencia": "alta",
+        "verificacion_normativa": [],
+        "alcance": {
+          "resumen": "Diagnosticar en sitio el error de sobrecalentamiento de la bomba de vacío instalada.",
+          "recursos": ["Servicio técnico", "Refacciones de consumo"],
+          "capacidad": "suficiente",
+          "horas_estimadas": 4
+        },
+        "responsable_sugerido": "Servicio técnico",
+        "fecha_compromiso": "2026-12-03",
+        "borrador_respuesta": "Lamentamos la falla. Programamos una visita de servicio técnico para revisar la bomba de vacío el 3 de diciembre. Mientras tanto, le recomendamos mantenerla apagada para evitar daños mayores.",
+        "preguntas_pendientes": [],
+        "explicacion": "Equipo detenido en un cliente con instalación reciente: urgencia alta. No hay importación ni normativa involucrada en el diagnóstico.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "INS-03",
+      "empresa": "vertice",
+      "canal": "correo",
+      "recibido": "2026-12-03T11:05:00-06:00",
+      "remitente": "Lic. Paola Ugarte, área de compras de un instituto (ficticio)",
+      "asunto": "Equipo parecido al del año pasado",
+      "cuerpo": "Hola, ¿siguen manejando la marca del equipo que nos vendieron el año pasado? Queremos algo parecido para otro laboratorio.",
+      "esperado": {
+        "tipo": "consulta",
+        "urgencia": "baja",
+        "verificacion_normativa": [],
+        "alcance": {
+          "resumen": "Identificar el equipo vendido anteriormente y la necesidad del nuevo laboratorio antes de cotizar.",
+          "recursos": ["Atención comercial"],
+          "capacidad": "",
+          "horas_estimadas": null
+        },
+        "responsable_sugerido": "Atención comercial",
+        "fecha_compromiso": "",
+        "borrador_respuesta": "Gracias por escribirnos. Para recomendarle el equipo adecuado, ¿nos comparte el modelo o el número de pedido del equipo anterior y para qué análisis lo usará el nuevo laboratorio?",
+        "preguntas_pendientes": [
+          "¿Qué modelo o pedido fue el del año pasado?",
+          "¿Qué análisis hará el nuevo laboratorio?"
+        ],
+        "explicacion": "No hay plazo ni operación detenida: urgencia baja. Falta información para estimar el trabajo, así que no se compromete fecha.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "REP-01",
+      "empresa": "nodo",
+      "canal": "formulario",
+      "recibido": "2026-12-01T10:20:00-06:00",
+      "remitente": "Ing. Laura Ocampo, gerencia de planta de una manufacturera (ficticia)",
+      "asunto": "Cotización de analistas de seguridad e higiene",
+      "cuerpo": "Queremos cotizar cuatro analistas de seguridad e higiene dentro de nuestra planta por seis meses, a partir de enero. Necesitamos el precio desglosado: sueldos, prestaciones y costo de administración.",
+      "esperado": {
+        "tipo": "solicitud_cotizacion",
+        "urgencia": "media",
+        "verificacion_normativa": ["repse", "seguridad_industrial"],
+        "alcance": {
+          "resumen": "Presupuestar cuatro analistas en planta por seis meses con costo desglosado de sueldos, prestaciones y administración.",
+          "recursos": ["Gerencia comercial", "Administración para el cálculo de nómina y prestaciones"],
+          "capacidad": "suficiente",
+          "horas_estimadas": 8
+        },
+        "responsable_sugerido": "Gerencia comercial",
+        "fecha_compromiso": "2026-12-04",
+        "borrador_respuesta": "Gracias por considerarnos. Preparamos el presupuesto para cuatro analistas de seguridad e higiene en su planta por seis meses, con el desglose de sueldos, prestaciones y administración. Se lo enviaremos el 4 de diciembre.",
+        "preguntas_pendientes": [],
+        "explicacion": "El inicio es en enero, más de una semana: urgencia media. Es un servicio especializado de personal en planta del cliente, con actividades de seguridad e higiene.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "REP-02",
+      "empresa": "nodo",
+      "canal": "correo",
+      "recibido": "2026-12-03T07:50:00-06:00",
+      "remitente": "Supervisor de turno de un centro de distribución (ficticio)",
+      "asunto": "Falta el analista y mañana hay inspección",
+      "cuerpo": "El analista asignado no se presentó hoy y mañana a primera hora tenemos inspección de la autoridad laboral. Necesitamos a alguien que cubra el turno y tenga listos los registros.",
+      "esperado": {
+        "tipo": "incidente",
+        "urgencia": "critica",
+        "verificacion_normativa": ["seguridad_industrial"],
+        "alcance": {
+          "resumen": "Cubrir el turno con un analista suplente y dejar listos los registros para la inspección.",
+          "recursos": ["Coordinación de operaciones", "Analista suplente"],
+          "capacidad": "suficiente",
+          "horas_estimadas": 3
+        },
+        "responsable_sugerido": "Coordinación de operaciones",
+        "fecha_compromiso": "2026-12-03",
+        "borrador_respuesta": "Recibido. Hoy mismo asignamos a un analista suplente para cubrir el turno y revisar con usted los registros antes de la inspección de mañana. Le confirmamos el nombre del suplente en cuanto quede asignado.",
+        "preguntas_pendientes": [],
+        "explicacion": "Hay una revisión de la autoridad en menos de 24 horas y un puesto descubierto: urgencia crítica.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "REP-03",
+      "empresa": "nodo",
+      "canal": "correo",
+      "recibido": "2026-12-04T12:30:00-06:00",
+      "remitente": "Área de cumplimiento de un cliente industrial (ficticio)",
+      "asunto": "Constancias del mes para auditoría interna",
+      "cuerpo": "Para nuestra auditoría interna de la próxima semana necesitamos las constancias de cumplimiento del servicio de noviembre y el comprobante de registro vigente.",
+      "esperado": {
+        "tipo": "documentacion",
+        "urgencia": "media",
+        "verificacion_normativa": ["repse"],
+        "alcance": {
+          "resumen": "Reunir las constancias de cumplimiento de noviembre y el comprobante de registro vigente.",
+          "recursos": ["Administración"],
+          "capacidad": "suficiente",
+          "horas_estimadas": 2
+        },
+        "responsable_sugerido": "Administración",
+        "fecha_compromiso": "2026-12-09",
+        "borrador_respuesta": "Con gusto. Reunimos las constancias de cumplimiento de noviembre y el comprobante de registro vigente, y se los enviaremos el 9 de diciembre, antes de su auditoría.",
+        "preguntas_pendientes": [],
+        "explicacion": "Es un trámite para el proceso del cliente con plazo la próxima semana: urgencia media. Toca la documentación del registro de servicios especializados.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "EVE-01",
+      "empresa": "marea",
+      "canal": "formulario",
+      "recibido": "2026-12-02T13:00:00-06:00",
+      "remitente": "Lic. Andrea Fuentes, recursos humanos de una empresa de software (ficticia)",
+      "asunto": "Evento de fin de año para 120 personas",
+      "cuerpo": "Queremos organizar nuestra comida de fin de año para 120 personas en tres semanas, con banquete y audio para un discurso. ¿Nos envían una propuesta?",
+      "esperado": {
+        "tipo": "solicitud_cotizacion",
+        "urgencia": "media",
+        "verificacion_normativa": ["proteccion_civil"],
+        "alcance": {
+          "resumen": "Proponer evento de fin de año para 120 personas con banquete y audio.",
+          "recursos": ["Dirección comercial", "Compras y proveedores para banquete y audio"],
+          "capacidad": "suficiente",
+          "horas_estimadas": 10
+        },
+        "responsable_sugerido": "Dirección comercial",
+        "fecha_compromiso": "2026-12-07",
+        "borrador_respuesta": "Gracias por pensar en nosotros. Preparamos una propuesta para su comida de fin de año para 120 personas, con banquete y audio para el discurso. Se la enviaremos el 7 de diciembre.",
+        "preguntas_pendientes": [],
+        "explicacion": "El evento es en tres semanas: urgencia media. Un evento con aforo de 120 personas requiere revisar protección civil del lugar.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "EVE-02",
+      "empresa": "marea",
+      "canal": "correo",
+      "recibido": "2026-12-04T08:10:00-06:00",
+      "remitente": "Coordinadora de un congreso corporativo (ficticio)",
+      "asunto": "Se canceló el proveedor de audio, el evento es hoy",
+      "cuerpo": "El proveedor de audio nos avisó que no podrá llegar y el evento empieza a las 17:00. ¿Pueden resolverlo?",
+      "esperado": {
+        "tipo": "incidente",
+        "urgencia": "critica",
+        "verificacion_normativa": [],
+        "alcance": {
+          "resumen": "Conseguir un proveedor de audio sustituto y montarlo antes de las 17:00.",
+          "recursos": ["Compras y proveedores", "Coordinación en sitio"],
+          "capacidad": "suficiente",
+          "horas_estimadas": 4
+        },
+        "responsable_sugerido": "Coordinación en sitio",
+        "fecha_compromiso": "2026-12-04",
+        "borrador_respuesta": "Recibido. Ya estamos contactando a un proveedor de audio sustituto para tenerlo montado antes de las 17:00 de hoy. Le confirmamos en cuanto quede asignado.",
+        "preguntas_pendientes": [],
+        "explicacion": "El evento es hoy y falta un proveedor clave: urgencia crítica. El cambio de proveedor no modifica el aforo.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    },
+    {
+      "id": "EVE-03",
+      "empresa": "marea",
+      "canal": "correo",
+      "recibido": "2026-12-03T17:45:00-06:00",
+      "remitente": "Lic. Andrea Fuentes, recursos humanos de una empresa de software (ficticia)",
+      "asunto": "Agregar transmisión en línea y 30 invitados",
+      "cuerpo": "Sobre la propuesta del evento: queremos agregar transmisión en línea con registro de asistentes y 30 invitados más en el salón.",
+      "esperado": {
+        "tipo": "cambio_alcance",
+        "urgencia": "media",
+        "verificacion_normativa": ["proteccion_civil", "datos_personales"],
+        "alcance": {
+          "resumen": "Ajustar la propuesta con transmisión en línea, registro de asistentes y 30 invitados adicionales.",
+          "recursos": ["Dirección comercial", "Compras y proveedores para transmisión"],
+          "capacidad": "insuficiente",
+          "horas_estimadas": 5
+        },
+        "responsable_sugerido": "Dirección comercial",
+        "fecha_compromiso": "2026-12-08",
+        "borrador_respuesta": "Gracias por el ajuste. Revisamos la transmisión en línea con registro de asistentes y los 30 invitados adicionales. Antes de confirmar, ¿el salón que eligieron admite 150 personas? Le enviaremos la propuesta actualizada el 8 de diciembre.",
+        "preguntas_pendientes": [
+          "¿El salón elegido tiene aforo para 150 personas?"
+        ],
+        "explicacion": "Cambio de alcance sin operación detenida: urgencia media. Sube el aforo y se recaban datos de asistentes; el aforo actual no alcanza, así que la capacidad es insuficiente hasta confirmar el salón.",
+        "modelo": "humano",
+        "requiere_aprobacion": true
+      }
+    }
+  ]
+}
