@@ -147,7 +147,7 @@
       "esperado": {
         "tipo": "incidente",
         "urgencia": "critica",
-        "verificacion_normativa": ["seguridad_industrial"],
+        "verificacion_normativa": ["repse", "seguridad_industrial"],
         "alcance": {
           "resumen": "Cubrir el turno con un analista suplente y dejar listos los registros para la inspección.",
           "recursos": ["Coordinación de operaciones", "Analista suplente"],
@@ -158,7 +158,7 @@
         "fecha_compromiso": "2026-12-03",
         "borrador_respuesta": "Recibido. Hoy mismo asignamos a un analista suplente para cubrir el turno y revisar con usted los registros antes de la inspección de mañana. Le confirmamos el nombre del suplente en cuanto quede asignado.",
         "preguntas_pendientes": [],
-        "explicacion": "Hay una revisión de la autoridad en menos de 24 horas y un puesto descubierto: urgencia crítica.",
+        "explicacion": "Hay una revisión de la autoridad en menos de 24 horas y un puesto descubierto: urgencia crítica. El suplente es personal especializado en instalaciones del cliente, así que aplica el registro de servicios especializados.",
         "modelo": "humano",
         "requiere_aprobacion": true
       }
@@ -183,8 +183,10 @@
         },
         "responsable_sugerido": "Administración",
         "fecha_compromiso": "2026-12-09",
-        "borrador_respuesta": "Con gusto. Reunimos las constancias de cumplimiento de noviembre y el comprobante de registro vigente, y se los enviaremos el 9 de diciembre, antes de su auditoría.",
-        "preguntas_pendientes": [],
+        "borrador_respuesta": "Con gusto. Reunimos las constancias de cumplimiento de noviembre y el comprobante de registro vigente, y se los enviaremos el 9 de diciembre. Si su auditoría empieza antes de esa fecha, díganos el día para adelantar el envío.",
+        "preguntas_pendientes": [
+          "¿Qué día empieza la auditoría interna?"
+        ],
         "explicacion": "Es un trámite para el proceso del cliente con plazo la próxima semana: urgencia media. Toca la documentación del registro de servicios especializados.",
         "modelo": "humano",
         "requiere_aprobacion": true
@@ -228,7 +230,7 @@
       "esperado": {
         "tipo": "incidente",
         "urgencia": "critica",
-        "verificacion_normativa": [],
+        "verificacion_normativa": ["proteccion_civil"],
         "alcance": {
           "resumen": "Conseguir un proveedor de audio sustituto y montarlo antes de las 17:00.",
           "recursos": ["Compras y proveedores", "Coordinación en sitio"],
@@ -239,7 +241,7 @@
         "fecha_compromiso": "2026-12-04",
         "borrador_respuesta": "Recibido. Ya estamos contactando a un proveedor de audio sustituto para tenerlo montado antes de las 17:00 de hoy. Le confirmamos en cuanto quede asignado.",
         "preguntas_pendientes": [],
-        "explicacion": "El evento es hoy y falta un proveedor clave: urgencia crítica. El cambio de proveedor no modifica el aforo.",
+        "explicacion": "El evento es hoy y falta un proveedor clave: urgencia crítica. Aunque el aforo no cambia, el montaje del audio sustituto en el lugar requiere revisar protección civil.",
         "modelo": "humano",
         "requiere_aprobacion": true
       }
@@ -251,7 +253,7 @@
       "recibido": "2026-12-03T17:45:00-06:00",
       "remitente": "Lic. Andrea Fuentes, recursos humanos de una empresa de software (ficticia)",
       "asunto": "Agregar transmisión en línea y 30 invitados",
-      "cuerpo": "Sobre la propuesta del evento: queremos agregar transmisión en línea con registro de asistentes y 30 invitados más en el salón.",
+      "cuerpo": "Sobre la propuesta del evento en el salón que nos sugirieron, con aforo para 130 personas: queremos agregar transmisión en línea con registro de asistentes y 30 invitados más.",
       "esperado": {
         "tipo": "cambio_alcance",
         "urgencia": "media",
@@ -264,11 +266,11 @@
         },
         "responsable_sugerido": "Dirección comercial",
         "fecha_compromiso": "2026-12-08",
-        "borrador_respuesta": "Gracias por el ajuste. Revisamos la transmisión en línea con registro de asistentes y los 30 invitados adicionales. Antes de confirmar, ¿el salón que eligieron admite 150 personas? Le enviaremos la propuesta actualizada el 8 de diciembre.",
+        "borrador_respuesta": "Gracias por el ajuste. Con 30 invitados más serían 150 personas y el salón propuesto admite 130. ¿Prefieren cambiar a un salón más amplio o recibir a 130 en sitio y al resto por la transmisión? El 8 de diciembre le enviaremos la propuesta con la transmisión y el registro de asistentes; la parte del salón depende de su respuesta.",
         "preguntas_pendientes": [
-          "¿El salón elegido tiene aforo para 150 personas?"
+          "¿Cambian a un salón para 150 personas o mantienen 130 en sitio y el resto en línea?"
         ],
-        "explicacion": "Cambio de alcance sin operación detenida: urgencia media. Sube el aforo y se recaban datos de asistentes; el aforo actual no alcanza, así que la capacidad es insuficiente hasta confirmar el salón.",
+        "explicacion": "Cambio de alcance sin operación detenida: urgencia media. Sube el aforo de 120 a 150 y el salón propuesto admite 130, así que la capacidad es insuficiente; además se recaban datos de asistentes.",
         "modelo": "humano",
         "requiere_aprobacion": true
       }

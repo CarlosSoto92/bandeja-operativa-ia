@@ -23,7 +23,7 @@ export function validateSchema(value, schema, path = '$') {
   }
   if (schema.enum && !schema.enum.includes(value)) errors.push(`${path}: «${value}» no está en el vocabulario`);
   if (typeof value === 'string') {
-    if (schema.minLength && value.length < schema.minLength) errors.push(`${path}: texto demasiado corto`);
+    if (schema.minLength && value.trim().length < schema.minLength) errors.push(`${path}: texto vacío o demasiado corto`);
     if (schema.pattern && !new RegExp(schema.pattern).test(value)) errors.push(`${path}: formato inválido`);
   }
   if (typeof value === 'number' && schema.minimum !== undefined && value < schema.minimum) {
@@ -44,8 +44,24 @@ export function validateSchema(value, schema, path = '$') {
 
 export const BUSINESS_DAYS = { critica: 0, alta: 1, media: 3, baja: 5 };
 
+// Fecha de calendario real en formato AAAA-MM-DD (rechaza, por ejemplo, el 30 de febrero).
+export function isCalendarDate(isoDate) {
+  if (typeof isoDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return false;
+  const date = new Date(`${isoDate}T12:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === isoDate;
+}
+
+// Recepción con fecha real, hora y zona horaria explícita.
+export function isReceivedTimestamp(value) {
+  return typeof value === 'string'
+    && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/.test(value)
+    && isCalendarDate(value.slice(0, 10))
+    && !Number.isNaN(Date.parse(value));
+}
+
 // Suma días hábiles (lunes a viernes) a una fecha AAAA-MM-DD. Sin festivos en v1.
 export function addBusinessDays(isoDate, days) {
+  if (!isCalendarDate(isoDate)) throw new RangeError(`fecha inexistente: ${isoDate}`);
   const date = new Date(`${isoDate}T12:00:00Z`);
   let added = 0;
   while (added < days) {
@@ -84,10 +100,20 @@ export function ruleIssues(output, caso, empresa) {
   if (!empresa.roles.includes(output.responsable_sugerido)) {
     issues.push(`responsable «${output.responsable_sugerido}» no es un rol de ${empresa.nombre}`);
   }
+  const preguntas = output.preguntas_pendientes.filter(p => p.trim());
+  if (preguntas.length !== output.preguntas_pendientes.length) issues.push('R8: hay preguntas pendientes en blanco');
+  if (!isReceivedTimestamp(caso.recibido)) {
+    issues.push(`R7: fecha de recepción inválida o inexistente: ${caso.recibido}`);
+    return issues;
+  }
+  if (output.fecha_compromiso !== '' && !isCalendarDate(output.fecha_compromiso)) {
+    issues.push(`R7: fecha compromiso inexistente: ${output.fecha_compromiso}`);
+  }
   const sinEstimar = output.alcance.horas_estimadas === null;
   if (sinEstimar) {
     if (output.fecha_compromiso !== '') issues.push('R6: sin horas estimadas no se compromete fecha');
-    if (output.preguntas_pendientes.length === 0) issues.push('R8: si no se puede estimar, hay que preguntar lo que falta');
+    if (output.alcance.capacidad !== '') issues.push('R6: sin horas estimadas no se afirma capacidad');
+    if (preguntas.length === 0) issues.push('R8: si no se puede estimar, hay que preguntar lo que falta');
   } else {
     const expected = addBusinessDays(caso.recibido.slice(0, 10), BUSINESS_DAYS[output.urgencia]);
     if (output.fecha_compromiso !== expected) {
@@ -108,7 +134,7 @@ export function validateDataset({ schema, data }) {
     const empresa = empresas.get(caso.empresa);
     if (!empresa) issues.push(`empresa desconocida: ${caso.empresa}`);
     if (!['correo', 'formulario'].includes(caso.canal)) issues.push(`canal desconocido: ${caso.canal}`);
-    if (Number.isNaN(Date.parse(caso.recibido))) issues.push('fecha de recepción inválida');
+    if (!isReceivedTimestamp(caso.recibido)) issues.push(`fecha de recepción inválida o inexistente: ${caso.recibido}`);
     issues.push(...validateSchema(caso.esperado, schema, `${caso.id}.esperado`));
     if (empresa && issues.length === 0) issues.push(...ruleIssues(caso.esperado, caso, empresa));
     issues.push(...privacyIssues(caso, caso.id));

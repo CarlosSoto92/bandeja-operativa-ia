@@ -14,9 +14,9 @@ incidentes y pendientes por correo o formulario. Si nadie decide quién responde
 se pierden, se duplican o se atienden tarde, y lo que se prometió en la propuesta comercial no se
 cumple.
 
-## Lo que hace
+## Lo que hará (ciclos 2 a 4)
 
-Un flujo sencillo en [n8n](https://n8n.io/) que sigue el ciclo de una operación:
+Un flujo sencillo en [n8n](https://n8n.io/) que seguirá el ciclo de una operación:
 
 1. **Entrada:** llega una solicitud, un incidente o un pendiente.
 2. **Viabilidad:** un modelo de IA lo clasifica (tipo, urgencia, si requiere verificación normativa)
@@ -27,7 +27,7 @@ Un flujo sencillo en [n8n](https://n8n.io/) que sigue el ciclo de una operación
 5. **Seguimiento:** recordatorios, agenda e incidentes abiertos.
 6. **Tablero semanal:** cumplidos, vencidos y tiempo de primera respuesta.
 
-La IA ordena y propone. La persona decide, responde y se hace cargo.
+La IA ordenará y propondrá. La persona decide, responde y se hace cargo.
 
 ## Qué ya se puede revisar (ciclo 1)
 
@@ -36,8 +36,9 @@ La IA ordena y propone. La persona decide, responde y se hace cargo.
   compromiso y borrador de respuesta.
 - [Los criterios](docs/criterios.md) con los que se clasificaron.
 - [El esquema de salida](eval/schema.json) que deberá cumplir el paso de IA y
-  [un validador](eval/validate.mjs) que revisa reglas como «ninguna respuesta sale sin aprobación»
-  y «sin estimación no se inventa fecha».
+  [un validador](eval/validate.mjs) que revisa reglas como «toda salida queda marcada para aprobación
+  humana» y «sin estimación no se inventa fecha». La aprobación efectiva antes de enviar llega con el
+  flujo del ciclo 2.
 
 ```bash
 npm test          # pruebas (Node 22, sin dependencias)

@@ -1,7 +1,7 @@
 # Especificación · Bandeja operativa con IA (v0.2, borrador)
 
 - **Fecha:** 2026-12-02
-- **Autoridad:** Carlos Soto Santis (aprueba alcance y merge)
+- **Autoridad:** el autor del portafolio (aprueba alcance y merge)
 - **Estado:** borrador · ciclo 1 (especificación y casos ficticios)
 - **Cambios frente a v0.1:** giros definidos, vocabulario cerrado, esquema de salida, regla de
   fecha compromiso y casos esperados escritos a mano.
@@ -10,8 +10,8 @@
 
 - **Reclutador o jefe de operaciones:** en dos minutos debe ver que el autor entiende el ciclo de una
   operación, tiene criterio sobre cuándo decide una persona y sabe ponerlo a funcionar.
-- **El propio autor:** la usa a diario para su consultoría y su búsqueda de empleo (datos privados,
-  fuera de este repositorio).
+- **El propio autor:** la usará en su consultoría y su búsqueda de empleo a partir del ciclo 5
+  (datos privados, fuera de este repositorio).
 
 ## 2. Giros de los casos ficticios
 
@@ -59,7 +59,7 @@ sugerido, fecha compromiso, borrador de respuesta, preguntas pendientes, explica
 | R3 | Las correcciones de la persona quedan registradas junto a la propuesta original. |
 | R4 | El flujo funciona con datos ficticios en el repositorio y con datos privados en el servidor, sin cambiar el diseño. |
 | R5 | Las credenciales se inyectan desde un gestor de secretos; nunca viven en el repositorio ni en el flujo exportado. |
-| R6 | Lo que no se mide queda vacío, no en cero: `horas_estimadas: null`, `fecha_compromiso: ""`, `capacidad: ""`. |
+| R6 | Lo que no se mide queda vacío, no en cero: `horas_estimadas: null`, `fecha_compromiso: ""`, `capacidad: ""`. Sin horas estimadas no se compromete fecha ni se afirma capacidad. |
 | R7 | La fecha compromiso se calcula desde la recepción con la regla de urgencia (días hábiles, lunes a viernes; los días festivos quedan fuera de v1). |
 | R8 | Si falta información para estimar, la salida lo dice en `preguntas_pendientes` y no inventa una fecha. |
 
@@ -81,4 +81,8 @@ sugerido, fecha compromiso, borrador de respuesta, preguntas pendientes, explica
 - [`data/cases.json`](../data/cases.json): 9 solicitudes (3 por giro) con la clasificación esperada escrita a mano.
 - [`eval/schema.json`](../eval/schema.json) y [`eval/validate.mjs`](../eval/validate.mjs): esquema y validador determinista.
 - `npm test` y `npm run validate`, también en CI.
+- **Qué comprueba el validador:** formato, vocabulario, roles, fechas reales y la regla de días hábiles,
+  que toda salida lleve `requiere_aprobacion: true`, que no haya preguntas en blanco y las reglas R6 a R8.
+  **Qué revisa la persona:** que la clasificación tenga sentido, que el borrador no prometa lo que
+  depende de una pregunta abierta y que las banderas normativas sean las correctas.
 - El flujo en n8n llega en el ciclo 2 y consumirá estos mismos archivos.

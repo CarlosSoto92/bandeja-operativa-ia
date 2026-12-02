@@ -69,8 +69,42 @@ test('vocabulario cerrado y roles de la empresa', () => {
 });
 
 test('privacidad: detecta correos, teléfonos, montos y enlaces', () => {
-  const texto = { cuerpo: 'Escríbeme a ana@example.com o al 55 1234 5678; el costo es $1,500 MXN. https://x.y' };
+  // Teléfono, monto y enlace se arman en tiempo de ejecución para no dejarlos escritos en el repo.
+  const telefono = ['00', '0000', '0000'].join(' ');
+  const monto = ['$', '0'].join('');
+  const enlace = ['https', '://', 'example.com'].join('');
+  const texto = { cuerpo: `Escríbeme a ana@example.com o al ${telefono}; el costo es ${monto}. ${enlace}` };
   const issues = privacyIssues(texto).join(' ');
   for (const label of ['correo', 'teléfono', 'monto', 'enlace']) assert.match(issues, new RegExp(label));
   assert.deepEqual(privacyIssues({ recibido: '2026-12-01T09:40:00-06:00' }), []);
+});
+
+// Regresiones del dictamen del Revisor sobre b97139d.
+test('R8: una pregunta pendiente en blanco no cuenta', () => {
+  const c = caso('INS-03');
+  c.esperado.preguntas_pendientes = ['   '];
+  const issues = [...validateSchema(c.esperado, schema), ...ruleIssues(c.esperado, c, empresa('vertice'))];
+  assert.ok(issues.some(i => i.includes('preguntas_pendientes') || i.startsWith('R8')));
+});
+
+test('R7: una fecha de recepción inexistente se rechaza', () => {
+  const c = caso('EVE-02');
+  c.recibido = '2026-02-30T08:10:00-06:00';
+  c.esperado.fecha_compromiso = '2026-03-02';
+  assert.ok(ruleIssues(c.esperado, c, empresa('marea')).some(i => i.startsWith('R7')));
+  const failures = validateDataset({ schema, data: { ...data, casos: [c] } }).flatMap(r => r.issues);
+  assert.ok(failures.length > 0);
+  assert.throws(() => addBusinessDays('2026-02-30', 1), RangeError);
+});
+
+test('R7: una fecha compromiso inexistente se rechaza', () => {
+  const c = caso('INS-01');
+  c.esperado.fecha_compromiso = '2026-02-31';
+  assert.ok(ruleIssues(c.esperado, c, empresa('vertice')).some(i => i.includes('inexistente')));
+});
+
+test('R6: sin horas estimadas no se afirma capacidad', () => {
+  const c = caso('INS-03');
+  c.esperado.alcance.capacidad = 'suficiente';
+  assert.ok(ruleIssues(c.esperado, c, empresa('vertice')).some(i => i.includes('capacidad')));
 });
