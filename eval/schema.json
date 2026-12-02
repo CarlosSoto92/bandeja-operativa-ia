@@ -1,0 +1,32 @@
+{
+  "title": "Clasificación de una solicitud",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tipo", "urgencia", "verificacion_normativa", "alcance", "responsable_sugerido", "fecha_compromiso", "borrador_respuesta", "preguntas_pendientes", "explicacion", "modelo", "requiere_aprobacion"],
+  "properties": {
+    "tipo": { "type": "string", "enum": ["solicitud_cotizacion", "incidente", "consulta", "documentacion", "cambio_alcance"] },
+    "urgencia": { "type": "string", "enum": ["critica", "alta", "media", "baja"] },
+    "verificacion_normativa": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["comercio_exterior", "seguridad_industrial", "repse", "proteccion_civil", "datos_personales"] }
+    },
+    "alcance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resumen", "recursos", "capacidad", "horas_estimadas"],
+      "properties": {
+        "resumen": { "type": "string", "minLength": 1 },
+        "recursos": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "capacidad": { "type": "string", "enum": ["suficiente", "insuficiente", ""] },
+        "horas_estimadas": { "type": ["number", "null"], "minimum": 0.5 }
+      }
+    },
+    "responsable_sugerido": { "type": "string", "minLength": 1 },
+    "fecha_compromiso": { "type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$" },
+    "borrador_respuesta": { "type": "string", "minLength": 20 },
+    "preguntas_pendientes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "explicacion": { "type": "string", "minLength": 10 },
+    "modelo": { "type": "string", "minLength": 1 },
+    "requiere_aprobacion": { "const": true }
+  }
+}
