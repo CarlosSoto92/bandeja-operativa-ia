@@ -9,9 +9,7 @@ Portafolio de **Carlos Soto Santis**, coordinador de operaciones y proyectos.
 
 ## El problema
 
-En cualquier operación (un distribuidor de equipo de laboratorio, una empresa de servicios de
-personal, una agencia de eventos) llegan solicitudes,
-incidentes y pendientes por correo o formulario. Si nadie decide quién responde ni para cuándo,
+En cualquier operación B2B llegan solicitudes, incidentes y pendientes por correo o formulario. Si nadie decide quién responde ni para cuándo,
 se pierden, se duplican o se atienden tarde, y lo que se prometió en la propuesta comercial no se
 cumple.
 
@@ -20,7 +18,7 @@ cumple.
 Un flujo sencillo en [n8n](https://n8n.io/) que seguirá el ciclo de una operación:
 
 1. **Entrada:** llega una solicitud, un incidente o un pendiente.
-2. **Viabilidad:** un modelo de IA lo clasifica (tipo, urgencia, si requiere verificación normativa)
+2. **Viabilidad:** un modelo de IA lo clasifica (tipo, urgencia, qué revisiones especializadas requiere)
    y estima el alcance y la capacidad necesarios.
 3. **Asignación:** propone responsable, fecha y recursos.
 4. **Compromiso:** prepara un borrador de respuesta ligado a lo prometido. **Una persona aprueba o
@@ -32,21 +30,23 @@ La IA ordenará y propondrá. La persona decide, responde y se hace cargo.
 
 ## Qué ya se puede revisar (ciclo 1)
 
-- [Nueve solicitudes ficticias](data/cases.json) de tres giros, con la clasificación que esperaría
-  una persona con experiencia: tipo, urgencia, verificación normativa, responsable, fecha
-  compromiso y borrador de respuesta.
+- [Nueve situaciones](data/cases.json) que vive cualquier operación B2B, en una empresa genérica y
+  ficticia, con la clasificación que esperaría una persona con experiencia: tipo, urgencia,
+  revisiones, responsable, fecha compromiso y borrador de respuesta. Cada una dice qué criterio enseña.
+- [Temas por giro](data/temas.json): la misma situación en el vocabulario de un giro (equipo técnico
+  importado, servicios de personal en sitio, eventos corporativos). Agregar un giro es agregar un tema.
 - [Los criterios](docs/criterios.md) con los que se clasificaron.
 - [El esquema de salida](eval/schema.json) que deberá cumplir el paso de IA y
   [un validador](eval/validate.mjs) que revisa reglas como «toda salida queda marcada para aprobación
   humana» y «sin estimación no se inventa fecha». La aprobación efectiva antes de enviar llega con el
   flujo del ciclo 2.
-
-- [La página pública](https://carlossoto92.github.io/bandeja-operativa-ia/): la bandeja con los nueve
-  casos, paso por paso, y un validador que se puede poner a prueba provocando errores.
+- [La página pública](https://carlossoto92.github.io/bandeja-operativa-ia/): la bandeja con las nueve
+  situaciones paso por paso, cómo se ve cada una en un giro y un validador que se puede poner a
+  prueba provocando errores.
 
 ```bash
 npm test            # pruebas (Node 22, sin dependencias)
-npm run validate    # valida los nueve casos
+npm run validate    # valida situaciones, temas y ejemplos
 npm run site        # arma la página en _site/ y la sirve en local
 ```
 
@@ -66,6 +66,7 @@ npm run site        # arma la página en _site/ y la sirve en local
 
 - [Especificación](docs/spec.md)
 - [Criterios de clasificación](docs/criterios.md)
+- [Decisión: núcleo agnóstico y temas](docs/decisiones/2026-12-02-nucleo-agnostico.md)
 - [Plan de trabajo del equipo](docs/plan-equipo.md)
 
 Proyecto relacionado: [CRM de ventas consultivas con IA](https://github.com/CarlosSoto92/crm-ventas-consultivas-ia).

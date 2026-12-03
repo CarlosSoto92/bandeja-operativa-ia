@@ -11,7 +11,7 @@ const root = new URL('../', import.meta.url);
 
 export async function loadData() {
   const read = async path => JSON.parse(await readFile(new URL(path, root), 'utf8'));
-  return { schema: await read('eval/schema.json'), data: await read('data/cases.json') };
+  return { schema: await read('eval/schema.json'), data: await read('data/cases.json'), temas: await read('data/temas.json') };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -21,6 +21,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const issue of issues) console.log(`    ${issue}`);
   }
   const failed = report.filter(r => r.issues.length).length;
-  console.log(`\n${report.length - failed}/${report.length} casos válidos`);
+  console.log(`\n${report.length - failed}/${report.length} entradas válidas: situaciones, temas y ejemplos`);
   process.exitCode = failed ? 1 : 0;
 }

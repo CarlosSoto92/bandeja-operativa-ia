@@ -113,22 +113,74 @@ export function ruleIssues(output, caso, empresa) {
   return issues;
 }
 
-export function validateDataset({ schema, data }) {
+// Revisa un caso (del núcleo o de un tema) contra el esquema, las reglas y la privacidad.
+function caseIssues(caso, schema, empresa) {
+  const issues = [];
+  if (!['correo', 'formulario'].includes(caso.canal)) issues.push(`canal desconocido: ${caso.canal}`);
+  if (!isReceivedTimestamp(caso.recibido)) issues.push(`fecha de recepción inválida o inexistente: ${caso.recibido}`);
+  issues.push(...validateSchema(caso.esperado, schema, `${caso.id}.esperado`));
+  if (issues.length === 0) issues.push(...ruleIssues(caso.esperado, caso, empresa));
+  issues.push(...privacyIssues(caso, caso.id));
+  return issues;
+}
+
+// Un tema traduce cada rol canónico a un rol local y cada revisión local a una categoría genérica.
+export function temaIssues(tema, data, schema) {
+  const issues = [];
+  const canonicos = data.empresa.roles;
+  const faltan = canonicos.filter(r => !tema.roles?.[r]?.trim());
+  if (faltan.length) issues.push(`roles canónicos sin traducir: ${faltan.join(', ')}`);
+  const sobran = Object.keys(tema.roles ?? {}).filter(r => !canonicos.includes(r));
+  if (sobran.length) issues.push(`roles que no son canónicos: ${sobran.join(', ')}`);
+  const categorias = schema.properties.revisiones.items.enum;
+  for (const [id, rev] of Object.entries(tema.revisiones ?? {})) {
+    if (!categorias.includes(rev.categoria)) issues.push(`revisión ${id}: categoría «${rev.categoria}» no existe`);
+  }
+  return issues;
+}
+
+// Las revisiones locales de un ejemplo deben traducirse exactamente a las genéricas de su salida.
+export function revisionesTemaIssues(ejemplo, tema) {
+  const issues = [];
+  const traducidas = new Set();
+  for (const id of ejemplo.revisiones_tema ?? []) {
+    const rev = tema.revisiones?.[id];
+    if (!rev) issues.push(`revisión «${id}» no está declarada en el tema ${tema.nombre}`);
+    else traducidas.add(rev.categoria);
+  }
+  const genericas = new Set(ejemplo.esperado.revisiones ?? []);
+  const iguales = traducidas.size === genericas.size && [...traducidas].every(c => genericas.has(c));
+  if (!iguales) issues.push(`revisiones del tema (${[...traducidas].join(', ') || 'ninguna'}) no coinciden con las genéricas (${[...genericas].join(', ') || 'ninguna'})`);
+  return issues;
+}
+
+export function validateDataset({ schema, data, temas = { temas: [] } }) {
   const report = [];
-  const empresas = new Map(data.empresas.map(e => [e.id, e]));
   const ids = new Set();
+  const marcarId = (id, issues) => {
+    if (ids.has(id)) issues.push('id duplicado');
+    ids.add(id);
+  };
+  const situaciones = new Set(data.casos.map(c => c.id));
   for (const caso of data.casos) {
     const issues = [];
-    if (ids.has(caso.id)) issues.push('id duplicado');
-    ids.add(caso.id);
-    const empresa = empresas.get(caso.empresa);
-    if (!empresa) issues.push(`empresa desconocida: ${caso.empresa}`);
-    if (!['correo', 'formulario'].includes(caso.canal)) issues.push(`canal desconocido: ${caso.canal}`);
-    if (!isReceivedTimestamp(caso.recibido)) issues.push(`fecha de recepción inválida o inexistente: ${caso.recibido}`);
-    issues.push(...validateSchema(caso.esperado, schema, `${caso.id}.esperado`));
-    if (empresa && issues.length === 0) issues.push(...ruleIssues(caso.esperado, caso, empresa));
-    issues.push(...privacyIssues(caso, caso.id));
+    marcarId(caso.id, issues);
+    if (!caso.situacion?.trim() || !caso.criterio?.trim()) issues.push('falta la situación o el criterio que enseña el caso');
+    issues.push(...caseIssues(caso, schema, data.empresa));
     report.push({ id: caso.id, issues });
+  }
+  for (const tema of temas.temas) {
+    const propios = temaIssues(tema, data, schema);
+    report.push({ id: `tema ${tema.id}`, issues: propios });
+    const empresa = { nombre: tema.empresa.nombre, roles: [...new Set(Object.values(tema.roles ?? {}))] };
+    for (const ejemplo of tema.ejemplos) {
+      const issues = [];
+      marcarId(ejemplo.id, issues);
+      if (!situaciones.has(ejemplo.situacion)) issues.push(`situación desconocida: ${ejemplo.situacion}`);
+      issues.push(...caseIssues(ejemplo, schema, empresa));
+      if (issues.length === 0) issues.push(...revisionesTemaIssues(ejemplo, tema));
+      report.push({ id: ejemplo.id, issues });
+    }
   }
   return report;
 }

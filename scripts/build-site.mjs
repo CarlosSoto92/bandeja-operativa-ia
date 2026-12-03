@@ -11,6 +11,7 @@ export const SITE_FILES = [
   ['site/styles.css', 'styles.css'],
   ['site/app.js', 'app.js'],
   ['data/cases.json', 'data/cases.json'],
+  ['data/temas.json', 'data/temas.json'],
   ['eval/schema.json', 'eval/schema.json'],
   ['eval/rules.mjs', 'eval/rules.mjs']
 ];

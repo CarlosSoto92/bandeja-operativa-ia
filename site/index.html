@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bandeja operativa con IA · Carlos Soto Santis</title>
-  <meta name="description" content="Nueve solicitudes ficticias de tres giros, clasificadas con criterio de operación y revisadas por un validador que corre en el navegador.">
+  <meta name="description" content="Nueve situaciones que vive cualquier operación B2B, clasificadas con criterio de operación, adaptables a cada giro y revisadas por un validador que corre en el navegador.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,10 +26,13 @@
   <main class="wrap">
     <section class="intro" aria-labelledby="que-ves">
       <h2 id="que-ves">Qué ves aquí</h2>
-      <p>Nueve solicitudes de tres empresas ficticias, inspiradas en giros donde el autor ha operado.
-        Cada una trae la clasificación que haría una persona con experiencia. Esa clasificación es la
-        <strong>vara de medir</strong>: en el ciclo 2 un modelo de IA, dentro de un flujo en n8n, propondrá
-        la suya y se comparará contra esta. Un validador revisa las reglas aquí mismo, en tu navegador.</p>
+      <p>Toda operación B2B vive el mismo ciclo, venda lo que venda. Aquí hay nueve situaciones de ese
+        ciclo en una empresa genérica y ficticia, cada una con la clasificación que haría una persona con
+        experiencia y el criterio que enseña. Esa clasificación es la <strong>vara de medir</strong>: en el
+        ciclo 2 un modelo de IA, dentro de un flujo en n8n, propondrá la suya y se comparará contra esta.
+        Un validador revisa las reglas aquí mismo, en tu navegador.</p>
+      <p>El giro es una segunda capa: un <strong>tema</strong> traduce los roles y las revisiones al
+        vocabulario de cada negocio, sin cambiar la situación ni las reglas.</p>
       <ol class="flow" aria-label="Recorrido de una solicitud">
         <li><span>1</span>Entrada</li>
         <li><span>2</span>Viabilidad</li>
@@ -44,7 +47,7 @@
     <section class="inbox" aria-labelledby="bandeja">
       <div class="inbox-head">
         <h2 id="bandeja">La bandeja</h2>
-        <div class="tabs" role="tablist" id="tabs" aria-label="Filtrar por giro"></div>
+        <div class="tabs" role="tablist" id="tabs" aria-label="Filtrar por tipo"></div>
       </div>
       <div class="inbox-body">
         <ul class="list" id="list" aria-label="Solicitudes"></ul>
@@ -64,8 +67,16 @@
       </div>
       <p class="note"><b>Qué revisa la máquina y qué revisa la persona.</b> El validador comprueba formato,
         vocabulario, roles, fechas y las reglas de arriba. La persona revisa lo que una regla no puede:
-        que la clasificación tenga sentido, que las banderas normativas sean las correctas y que el borrador
+        que la clasificación tenga sentido, que las revisiones marcadas sean las correctas y que el borrador
         no prometa lo que depende de una pregunta abierta.</p>
+    </section>
+
+    <section class="temas" aria-labelledby="temas">
+      <h2 id="temas">Un núcleo, varios giros</h2>
+      <p>El núcleo usa seis roles canónicos y cinco revisiones genéricas (normativa, seguridad, logística,
+        contractual y datos personales). Cada tema los traduce a su giro. Las empresas de los temas son
+        ficticias e inspiradas en giros donde el autor ha operado.</p>
+      <div class="scroll"><table class="map" id="temas-tabla"></table></div>
     </section>
 
     <section class="next" aria-labelledby="sigue">
@@ -76,8 +87,9 @@
         <li><b>Ciclo 4 · recorrido de dos minutos.</b> Esta página mostrará las corridas junto a lo esperado.</li>
         <li><b>Ciclo 5 · uso real.</b> El autor la usa en su propia operación, con datos privados que no viven aquí.</li>
       </ol>
-      <p class="note">Para adaptarla a otra operación basta con declarar la empresa y sus roles, y escribir a mano
-        unas cuantas solicitudes con su clasificación esperada en <code>data/cases.json</code>.</p>
+      <p class="note">Para adaptarla a otro giro no se toca el núcleo: se agrega un tema en
+        <code>data/temas.json</code> con sus nombres de roles, sus revisiones y unos ejemplos escritos a mano.
+        La siguiente etapa traducirá las nueve situaciones en cada tema.</p>
     </section>
   </main>
 
