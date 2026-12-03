@@ -2,7 +2,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, normalize } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { buildSite } from './build-site.mjs';
 
 const dir = await buildSite();
@@ -12,9 +11,12 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^[/\\]+/, '');
   if (path.startsWith('..')) { res.writeHead(403).end(); return; }
+  // La raíz sirve index.html; el tipo se toma del archivo real para que el navegador la muestre
+  // como página y no la descargue.
+  const file = path || 'index.html';
   try {
-    const body = await readFile(`${dir}/${path || 'index.html'}`);
-    res.writeHead(200, { 'content-type': `${TYPES[extname(path || '.html')] ?? 'application/octet-stream'}; charset=utf-8` }).end(body);
+    const body = await readFile(`${dir}/${file}`);
+    res.writeHead(200, { 'content-type': `${TYPES[extname(file)] ?? 'application/octet-stream'}; charset=utf-8` }).end(body);
   } catch {
     res.writeHead(404).end('No encontrado');
   }
