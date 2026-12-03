@@ -2,13 +2,13 @@
   "title": "Clasificación de una solicitud",
   "type": "object",
   "additionalProperties": false,
-  "required": ["tipo", "urgencia", "verificacion_normativa", "alcance", "responsable_sugerido", "fecha_compromiso", "borrador_respuesta", "preguntas_pendientes", "explicacion", "modelo", "requiere_aprobacion"],
+  "required": ["tipo", "urgencia", "revisiones", "alcance", "responsable_sugerido", "fecha_compromiso", "borrador_respuesta", "preguntas_pendientes", "explicacion", "modelo", "requiere_aprobacion"],
   "properties": {
     "tipo": { "type": "string", "enum": ["solicitud_cotizacion", "incidente", "consulta", "documentacion", "cambio_alcance"] },
     "urgencia": { "type": "string", "enum": ["critica", "alta", "media", "baja"] },
-    "verificacion_normativa": {
+    "revisiones": {
       "type": "array",
-      "items": { "type": "string", "enum": ["comercio_exterior", "seguridad_industrial", "repse", "proteccion_civil", "datos_personales"] }
+      "items": { "type": "string", "enum": ["normativa", "seguridad", "logistica", "contractual", "datos_personales"] }
     },
     "alcance": {
       "type": "object",

@@ -6,6 +6,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
-    "validate": "node eval/validate.mjs"
+    "validate": "node eval/validate.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "site": "node scripts/serve-site.mjs"
   }
 }
