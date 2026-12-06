@@ -13,10 +13,12 @@ ciclo vive en su propia rama y su propio PR.
 
 ## Ciclos propuestos
 
-1. **Especificación y casos ficticios.** Tres giros, datos de ejemplo y criterios de clasificación.
+1. **Especificación y casos ficticios.** Núcleo agnóstico con nueve situaciones, temas por giro y criterios de clasificación.
 2. **Flujo en n8n.** Entrada → clasificación → asignación → aprobación → recordatorio.
 3. **Corridas grabadas y evaluación.** Ejecuciones reales registradas; límites declarados.
 4. **Demo estática y recorrido de dos minutos.** Página pública con las corridas grabadas.
+   Se adelantó una primera versión: desde el ciclo 1 la página muestra los nueve casos esperados;
+   el ciclo 4 le agrega las corridas grabadas.
 5. **Uso real.** Carlos lo usa en su operación una semana; se registran fricciones.
 
 Los detalles del servidor, las credenciales y los datos privados se documentan en repositorios

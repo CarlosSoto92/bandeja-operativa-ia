@@ -1,7 +1,7 @@
 # Criterios de clasificación
 
-Estos criterios guían al paso de IA y a la persona que aprueba. Los casos esperados de
-[`data/cases.json`](../data/cases.json) se escribieron aplicándolos a mano.
+Estos criterios guían al paso de IA y a la persona que aprueba. Las situaciones de
+[`data/cases.json`](../data/cases.json) y los ejemplos de los temas se clasificaron aplicándolos a mano.
 
 ## Urgencia y fecha compromiso
 
@@ -15,38 +15,43 @@ Estos criterios guían al paso de IA y a la persona que aprueba. Los casos esper
 - Los días hábiles son de lunes a viernes. Los festivos no se consideran en v1.
 - Si no se puede estimar el trabajo, `fecha_compromiso` queda vacía y la respuesta pide lo que falta.
 
-## Verificación normativa
+## Revisiones especializadas
 
-| Bandera | Se marca cuando |
+Una revisión indica que alguien con conocimiento específico debe mirar un punto antes de comprometer
+la fecha. No bloquea la respuesta. Una solicitud puede llevar varias o ninguna.
+
+| Revisión | Se marca cuando |
 | --- | --- |
-| `comercio_exterior` | El equipo o insumo se importa: pedimento, permisos o tiempos de aduana afectan la entrega. |
-| `seguridad_industrial` | Hay personal o actividades en planta sujetas a normas de seguridad e higiene, o una revisión de la autoridad laboral. |
-| `repse` | Se cotiza, presta o documenta un servicio especializado de personal en instalaciones del cliente. |
-| `proteccion_civil` | Hay un evento con aforo, montaje o cambios de aforo. |
-| `datos_personales` | Se recaban datos de personas (registro de asistentes, transmisión con registro, expedientes). |
+| `normativa` | Hay registros, permisos o documentos que exige una autoridad, o una revisión de la autoridad. |
+| `seguridad` | Hay personas o actividades en sitio con riesgos: trabajo en instalaciones del cliente, aforo o montaje. |
+| `logistica` | Un proveedor externo, una importación o un envío condiciona el tiempo de entrega. |
+| `contractual` | Cambia el alcance, el periodo o la fecha pactada, o se propone un servicio por periodo fijo. |
+| `datos_personales` | Se recaban datos de personas: registros de usuarios o asistentes, expedientes. |
 
-Una solicitud puede llevar varias banderas o ninguna. Marcar una bandera no bloquea la respuesta:
-indica que alguien debe revisar ese punto antes de comprometer la fecha.
+Cada tema en [`data/temas.json`](../data/temas.json) declara sus revisiones locales (por ejemplo,
+protección civil en eventos) y la categoría genérica a la que corresponde cada una.
 
 ## Responsable sugerido
 
-El responsable es un **rol** de la empresa ficticia (por ejemplo, «Servicio técnico»), no una
-persona. Cada empresa en `data/cases.json` declara sus roles; la salida debe usar uno de ellos.
+El responsable es un **rol**, no una persona. En el núcleo se usan los seis roles canónicos; cada
+tema los traduce a sus nombres locales (por ejemplo, «Servicio y soporte» es «Servicio técnico» en
+equipo técnico y «Coordinación en sitio» en eventos).
 
-| Tipo | Rol habitual |
+| Tipo | Rol canónico habitual |
 | --- | --- |
-| `solicitud_cotizacion` | Quien arma propuestas: coordinación de proyectos o dirección comercial. |
-| `incidente` | Quien atiende en sitio: servicio técnico, coordinación de operaciones o coordinación en sitio. |
+| `solicitud_cotizacion` | Comercial. |
+| `incidente` | Servicio y soporte si falla lo entregado; Proyectos y operación si falta personal o un servicio en sitio. |
 | `documentacion` | Administración. |
-| `consulta` | Atención comercial. |
-| `cambio_alcance` | Quien llevó la propuesta original. |
+| `consulta` | Atención a clientes. |
+| `cambio_alcance` | Comercial si cambia la propuesta; Proyectos y operación si cambia la ejecución. |
 
 ## Alcance y capacidad
 
 - **resumen:** una línea con lo que hay que entregar.
 - **recursos:** áreas o insumos que se necesitan, sin montos.
 - **capacidad:** `suficiente` si la empresa tiene el rol y el tiempo; `insuficiente` si la solicitud
-  rebasa lo que declara; vacía si no se puede saber.
+  rebasa lo que declara; vacía si no se puede saber todavía (por ejemplo, hasta revisar la agenda),
+  aunque las horas sí se puedan estimar.
 - **horas_estimadas:** horas de trabajo interno para responder o resolver. `null` si no se puede estimar.
 
 ## Borrador de respuesta
